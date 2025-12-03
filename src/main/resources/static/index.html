@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ordas</title>
+    <link rel="stylesheet" href="/styles.css"/>
+</head>
+<body>
+<h1>Lista de enemigos</h1>
+
+<table id="enemigosTable">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Género</th>
+        <th>País</th>
+        <th>Afiliación</th>
+        <th>Activo</th>
+        <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody id="enemigosTableBody">
+    <tr>
+        <td colspan="7" style="text-align: center; padding: 2rem;">Cargando datos...</td>
+    </tr>
+    </tbody>
+</table>
+
+<div class="formulario-container">
+    <h2 id="formTitle">Agregar nuevo enemigo</h2>
+    <form id="formInsertarEnemigos">
+        <input type="hidden" id="enemigoId">
+
+        <div class="form-group">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" required>
+        </div>
+
+        <div class="form-group">
+            <label for="genero">Género</label>
+            <input type="text" id="genero" name="genero">
+        </div>
+
+        <div class="form-group">
+            <label for="paisOrigen">País</label>
+            <input type="text" id="paisOrigen" name="pais" required>
+        </div>
+
+        <div class="form-group">
+            <label for="afiliacion">Afiliación</label>
+            <input type="text" id="afiliacion" name="afiliacion" required>
+        </div>
+
+        <div class="form-group">
+            <label>
+                <input type="checkbox" id="activo" name="activo">
+                Activo
+            </label>
+        </div>
+
+        <div class="button-container">
+            <button type="submit" id="btnSubmit">Agregar</button>
+            <button type="button" id="btnCancelar" style="display: none;">Cancelar</button>
+        </div>
+    </form>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
