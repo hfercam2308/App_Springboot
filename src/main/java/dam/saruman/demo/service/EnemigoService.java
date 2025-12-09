@@ -24,7 +24,7 @@ public class EnemigoService {
         return enemigos;
     }
 
-    public Optional<Enemigo> obtenerEnemigoById(Long id) {
+    public Optional<Enemigo> obtenerEnemigoById(String id) {
         return enemigoRepository.findById(id);
     }
 
@@ -32,15 +32,12 @@ public class EnemigoService {
         return enemigoRepository.save(enemigo);
     }
 
-    public Enemigo actualizarEnemigo(Long id, Enemigo enemigoDetalles) {
+    public Enemigo actualizarEnemigo(String id, Enemigo enemigoDetalles) {
         Optional<Enemigo> enemigo = enemigoRepository.findById(id);
         if (enemigo.isPresent()) {
             Enemigo enemigoExistente = enemigo.get();
             if (enemigoDetalles.getNombre() != null) {
                 enemigoExistente.setNombre(enemigoDetalles.getNombre());
-            }
-            if (enemigoDetalles.getGenero() != null) {
-                enemigoExistente.setGenero(enemigoDetalles.getGenero());
             }
             if (enemigoDetalles.getPais() != null) {
                 enemigoExistente.setPais(enemigoDetalles.getPais());
@@ -48,15 +45,12 @@ public class EnemigoService {
             if (enemigoDetalles.getAfiliacion() != null) {
                 enemigoExistente.setAfiliacion(enemigoDetalles.getAfiliacion());
             }
-            if (enemigoDetalles.isActivo() != null) {
-                enemigoExistente.setActivo(enemigoDetalles.isActivo());
-            }
             return enemigoRepository.save(enemigoExistente);
         }
         return null;
     }
 
-    public boolean eliminarEnemigo(Long id) {
+    public boolean eliminarEnemigo(String id) {
         if (enemigoRepository.existsById(id)) {
             enemigoRepository.deleteById(id);
             return true;

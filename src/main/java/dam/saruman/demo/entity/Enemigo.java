@@ -1,46 +1,37 @@
 package dam.saruman.demo.entity;
 
-import jakarta.persistence.*;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.Indexed;
+import org.springframework.data.mongodb.core.mapping.Document;
 
-@Entity
-@Table(name = "enemigosestado")
+@Document(collection = "enemigosestado")
 public class Enemigo {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private  Long id;
+    private String id;
 
-    @Column
+    @Indexed(unique = true)
     private String nombre;
 
-    @Column
-    private String genero;
-
-    @Column(nullable = false)
     private String pais;
 
-    @Column(nullable = false)
     private String afiliacion;
-
-    @Column
-    private Boolean activo;
 
     public Enemigo() {
 
     }
 
-    public Enemigo(Long id, String nombre, String pais, String afiliacion) {
+    public Enemigo(String id, String nombre, String pais, String afiliacion) {
         this.id = id;
         this.nombre = nombre;
-        this.genero = genero;
         this.pais = pais;
         this.afiliacion = afiliacion;
-        this.activo = activo;
+
     }
 
-    public Long getId() { return id; }
+    public String getId() { return id; }
 
-    public void setId(Long id) {
+    public void setId(String id) {
         this.id = id;
     }
 
@@ -51,10 +42,6 @@ public class Enemigo {
     public void setNombre(String nombre) {
         this.nombre = nombre;
     }
-
-    public String getGenero() { return genero; }
-
-    public void setGenero(String genero) { this.genero = genero; }
 
     public String getPais() {
         return pais;
@@ -72,7 +59,14 @@ public class Enemigo {
         this.afiliacion = afiliacion;
     }
 
-    public Boolean isActivo() { return activo; }
+    @Override
+    public String toString() {
+        return "Enemigo{" +
+                "id='" + id + '\'' +
+                ", nombre='" + nombre + '\'' +
+                ", pais='" + pais + '\'' +
+                ", afiliacion='" + afiliacion + '\'' +
+                '}';
+    }
 
-    public void setActivo(Boolean activo) { this.activo = activo; }
 }

@@ -39,38 +39,33 @@ async function cargarEnemigos() {
                 fila.innerHTML = `
                     <td>${enemigo.id}</td>
                     <td>${enemigo.nombre}</td>
-                    <td>${enemigo.genero || '-'}</td>
                     <td>${enemigo.pais}</td>
                     <td>${enemigo.afiliacion}</td>
-                    <td>${enemigo.activo ? 'Sí' : 'No'}</td>
                     <td>
-                        <button class="btn-editar" onclick="editarEnemigo(${enemigo.id})">Editar</button>
-                        <button class="btn-eliminar" onclick="eliminarEnemigo(${enemigo.id})">Eliminar</button>
-                    </td>`;
+                        <button class="btn-editar" onclick="editarEnemigo('${enemigo.id}')">Editar</button>
+                        <button class="btn-eliminar" onclick="eliminarEnemigo('${enemigo.id}')">Eliminar</button>
+                    </td>
+                `;
                 tableBody.appendChild(fila);
             });
         })
         .catch(error => {
             console.error('Error:', error);
             const tableBody = document.getElementById('enemigosTableBody');
-            tableBody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 2rem; color: red;">Error al cargar los datos</td></tr>';
+            tableBody.innerHTML = '<tr><td colspan="" style="text-align: center; padding: 2rem; color: red;">Error al cargar los datos</td></tr>';
         });
 }
 
 async function guardarEnemigo() {
     const enemigoId = document.getElementById('enemigoId').value;
     const nombre = document.getElementById('nombre').value;
-    const genero = document.getElementById('genero').value;
     const pais = document.getElementById('paisOrigen').value;
     const afiliacion = document.getElementById('afiliacion').value;
-    const activo = document.getElementById('activo').checked;
 
     const enemigo = {
         nombre: nombre,
-        genero: genero,
         pais: pais,
         afiliacion: afiliacion,
-        activo: activo
     };
 
     const url = enemigoId ? `/api/enemigo/${enemigoId}` : '/api/enemigo';
@@ -115,10 +110,8 @@ function editarEnemigo(id) {
         .then(enemigo => {
             document.getElementById('enemigoId').value = enemigo.id;
             document.getElementById('nombre').value = enemigo.nombre;
-            document.getElementById('genero').value = enemigo.genero || '';
             document.getElementById('paisOrigen').value = enemigo.pais;
             document.getElementById('afiliacion').value = enemigo.afiliacion;
-            document.getElementById('activo').checked = enemigo.activo || false;
 
             document.getElementById('formTitle').textContent = 'Editar enemigo';
             document.getElementById('btnSubmit').textContent = 'Actualizar';
